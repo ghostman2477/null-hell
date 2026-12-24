@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{desk :: head}"></head>
+<body class="desk">
+  <header th:replace="~{desk :: status}"></header>
+  <main class="center">
+    <section class="panel victory">
+      <div class="label good">Shift complete</div>
+      <h1>Production is stable.</h1>
+      <p th:text="|${total} incidents resolved in ${progress.attempts} attempts.|"></p>
+      <p>Your weekend is safe. For now.</p>
+      <form method="post" action="/replay"><button class="key">Play again</button></form>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Null Hell • Incident desk</title>
+  <link rel="icon" href="/imp.svg">
+  <link rel="stylesheet" href="/base.css">
+  <link rel="stylesheet" href="/desk.css">
+  <script defer src="/desk.js"></script>
+</head>
+<body class="desk">
+  <header th:fragment="status">
+    <a href="/" title="Return to the room"><img src="/imp.svg" alt="">Null Hell</a>
+    <div class="counter"><span th:text="|${progress.completed()} / ${total} resolved|"></span>
+      <i th:each="n : ${#numbers.sequence(1,total)}" th:classappend="${n <= progress.completed()} ? 'lit'"></i>
+    </div>
+    <a class="exit" href="/">← Room</a>
+  </header>
+  <main class="workspace" th:with="solved=${progress.solved},num=${progress.index+1}">
+    <div class="heading">
+      <div class="label" th:text="|Incident 0${num}  /  ${level.topic}|"></div>
+      <h1 th:text="${level.title}"></h1>
+      <p th:text="${level.objective}"></p>
+    </div>
+    <div class="columns">
+      <section class="editor panel" aria-label="Source and stack trace">
+        <h2><span class="java">J</span><span th:text="${level.file}"></span><small id="mode" th:text="${solved} ? 'Patched' : 'Source'"></small></h2>
+        <div class="source" tabindex="0" aria-label="Java source">
+          <div th:each="line,stat : ${level.lines(solved)}" class="row"
+               th:classappend="${stat.count == level.line} ? (${solved} ? 'changed' : 'bug')">
+            <span th:text="${stat.count}"></span><code th:text="${line}"></code>
+          </div>
+        </div>
+        <section class="console">
+          <h3>&gt;_ &nbsp;Console</h3>
+          <th:block th:unless="${solved}">
+            <strong>java.lang.NullPointerException</strong>
+            <p th:text="${level.trace}"></p>
+            <p th:text="|at ${level.file}:${level.failureLine}|"></p>
+          </th:block>
+          <th:block th:if="${solved}">
+            <strong class="good">Patch accepted</strong>
+            <p th:text="${fix.feedback}"></p>
+          </th:block>
+        </section>
+      </section>
+      <section th:unless="${solved}" class="panel actions">
+        <h2>Choose a patch</h2>
+        <form method="post" action="/patch">
+          <input type="hidden" name="index" th:value="${progress.index}">
+          <label th:each="patch,stat : ${level.patches}">
+            <input type="radio" name="choice" th:value="${stat.index}" required>
+            <span th:text="${'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.substring(stat.index,stat.count)}"></span>
+            <code th:text="${patch.code}"></code>
+          </label>
+          <p th:if="${feedback}" class="feedback" role="alert" th:text="${feedback}"></p>
+          <details><summary>Hint</summary><p th:text="${level.hint}"></p></details>
+          <button class="key" type="submit">Apply patch →</button>
+        </form>
+      </section>
+      <section th:if="${solved}" class="panel victory">
+        <div class="check">✓</div>
+        <h2>Incident resolved</h2>
+        <p th:text="${num == total} ? 'The deployment is back online.' : 'The next incident is ready.'"></p>
+        <form method="post" action="/next">
+          <input type="hidden" name="index" th:value="${progress.index}">
+          <button class="key" th:text="${num == total} ? 'View report →' : 'Next incident →'"></button>
+        </form>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

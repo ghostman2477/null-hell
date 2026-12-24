@@ -1,0 +1,77 @@
+.desk { min-height:100dvh; background:linear-gradient(#09071bba,#09071be6),url(/room.png) center/cover fixed; }
+header,header a,.counter,h2,.columns,label,.center { display:flex; align-items:center }
+header { padding:15px 4.5vw; background:#0d0b19ee; border-bottom:1px solid var(--line); justify-content:space-between }
+header a:first-child { gap:12px; font:20px Pixel; color:var(--paper) }
+header a img { width:25px }
+.counter,.exit { font-size:14px; color:var(--muted) }
+.counter { gap:5px }
+.counter span { margin-right:10px }
+.counter i { height:9px; width:28px; background:#423954 }
+.counter .lit { background:var(--mint) }
+.exit:hover { color:var(--peach) }
+.workspace { width:min(91%,1280px); margin:clamp(24px,5vh,66px) auto; padding-bottom:28px }
+.heading { max-width:800px; margin-bottom:28px }
+.label { font:16px Pixel; color:var(--peach) }
+h1 { font:700 clamp(25px,2.6vw,44px)/1.22 system-ui,Arial,sans-serif; margin:8px 0 12px; letter-spacing:-.03em }
+.heading p,.victory p,details p,.feedback { font:17px/1.5 system-ui,Arial,sans-serif; color:#dfdced }
+.columns { align-items:stretch; gap:22px }
+.panel { border:1px solid var(--line); border-radius:9px; background:#171427f7; box-shadow:0 16px 50px #07031455; min-width:0 }
+.editor { flex:1.5; display:flex; flex-direction:column; background:#0f0e1df7; overflow:hidden }
+h2 { font:16px Pixel; gap:10px; min-height:55px }
+.editor h2 { padding:0 22px; font:15px Plex; background:#1c182f; border-bottom:1px solid var(--line) }
+.java { color:#ff9959; font:18px Pixel }
+small { margin-left:auto; font-size:13px; color:var(--muted) }
+.source { flex:1; overflow:auto; padding:19px 0; line-height:1.85; font-size:clamp(13px,1.05vw,16px); display:grid; align-content:start; grid-template-columns:minmax(max-content,1fr) }
+.row { display:flex; padding-right:16px; border-left:3px solid transparent }
+.row>span { color:#857fa4; width:3.8em; padding-right:1.25em; text-align:right; user-select:none }
+code { font:inherit; white-space:pre }
+.keyword { color:#d59bff }
+.type { color:#86d9fb }
+.string,.good { color:var(--mint) !important }
+.bug { background:#ff5f681e; border-color:#ff5f68 }
+.preview { background:#f6bd601a; border-color:#ffcb7c }
+.changed { background:#6cebab16; border-color:var(--mint) }
+.console { background:#121021; border-top:1px solid var(--line); padding:18px 24px 24px; font-size:14px; overflow-wrap:anywhere; color:var(--muted) }
+.console strong { color:#ff827f; font-weight:400 }
+.console h3 { margin:0 0 12px; font:14px Pixel; color:var(--paper) }
+.actions,.victory { flex:1; padding:0 24px 28px }
+.actions h2 { border-bottom:1px solid var(--line); margin-bottom:18px }
+.actions form { display:grid; gap:12px }
+label { border:1px solid #493f62; background:#211e35; border-radius:5px; gap:14px; padding:15px; cursor:pointer; position:relative }
+label span { color:#d2c9eb; font:16px Pixel }
+label input { position:absolute; opacity:0 }
+label code { white-space:pre-wrap; overflow-wrap:anywhere; font-size:14px }
+label:has(:focus-visible) { outline:2px solid #9fefff }
+label:hover,label:has(:checked) { border-color:var(--peach); background:#362336 }
+label:has(:checked) span { color:var(--peach) }
+summary { cursor:pointer; color:var(--muted); font-size:14px; padding-block:6px }
+details p,.feedback { font-size:15px }
+.feedback { color:#ffad9c }
+.actions .key,.victory .key { margin:6px 0; font-size:16px }
+.center { min-height:85vh; justify-content:center; padding:20px }
+.victory { text-align:center; align-content:center; max-width:600px; padding:44px 28px }
+.victory h2 { justify-content:center; font-size:20px }
+.victory .key { margin-top:28px }
+.check { color:var(--mint); font:60px/1 system-ui,Arial,sans-serif }
+@media(max-width:930px) {
+  .columns { display:grid; grid-template-columns:100% }
+  .actions,.victory { padding-inline:16px }
+  .source { padding:12px 0 }
+  .console { padding:16px }
+  .actions form { gap:9px }
+  label { padding:12px }
+  .workspace { margin:18px auto }
+  .heading { margin-bottom:18px }
+  .counter i { display:none }
+}
+@media(max-width:550px) {
+  header a:first-child { font-size:15px; gap:6px }
+  header a img { width:19px }
+  .counter,.exit { font-size:12px }
+  .counter span { margin:0 }
+  .label { font-size:14px }
+  .heading p { font-size:16px }
+  .row>span { width:2.7em; padding-right:1em }
+  .row code { white-space:pre-wrap; overflow-wrap:anywhere; min-width:0; flex:1 }
+  .source { grid-template-columns:100% }
+}

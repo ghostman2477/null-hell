@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Null Hell • Power on</title>
+  <link rel="icon" href="/imp.svg">
+  <link rel="stylesheet" href="/base.css">
+  <link rel="stylesheet" href="/room.css">
+  <script defer src="/room.js"></script>
+</head>
+<body class="room">
+  <div class="scene" aria-hidden="true">
+    <div class="rain"></div>
+    <div class="lamp"></div>
+    <div class="steam"><i></i><i></i><i></i></div>
+    <div class="screen"><span>&gt;_</span></div>
+    <a href="/desk" tabindex="-1" class="hotspot" title="Power on"></a>
+  </div>
+  <main class="menu">
+    <h1><img src="/title.svg" alt="Null Hell"></h1>
+    <p>It was supposed to be a small<br>production fix<span>.</span></p>
+    <a class="key power" th:href="@{/desk}">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v10M7 5a9 9 0 1 0 10 0"/></svg>
+      Power on
+    </a>
+    <button class="instructions" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 4v15q5-1 10 2 5-3 10-2V4q-5-1-10 2v15"/></svg>
+      How to play
+    </button>
+  </main>
+  <button id="sound" aria-label="Rain sounds" aria-pressed="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9H7L12 5V19L7 15H3Z"/><path class="mute" d="M16 10l5 5m0-5-5 5"/><path class="live" d="M16 9q3 3 0 6m3-9q6 6 0 12"/></svg>
+    <span>Rain off</span>
+  </button>
+  <footer>v0.1.0</footer>
+  <dialog aria-labelledby="guide">
+    <h2 id="guide">How to play</h2>
+    <p>It’s Friday night. Three Java exceptions stand between you and the weekend.</p>
+    <ol>
+      <li>Power on the computer to open your first incident.</li>
+      <li>Read the stack trace and the highlighted line. Choose a patch to preview it in the file.</li>
+      <li>Apply the patch. A failed fix gives a clue. You can retry as often as you like.</li>
+    </ol>
+    <form method="dialog"><button class="key">Got it</button></form>
+  </dialog>
+  <div id="boot" role="status"><img src="/imp.svg" alt="">Booting Null OS<span>_</span></div>
+</body>
+</html>
